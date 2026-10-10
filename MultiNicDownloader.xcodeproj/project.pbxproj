@@ -1,0 +1,268 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DC35F08CADC4413389DEC568 /* MultiNicDownloaderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67987012174F4F5D9DB68169 /* MultiNicDownloaderApp.swift */; };
+		A08D381B4ACA4163A624F73A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0592D751A35E4AF0A006A9BE /* Models.swift */; };
+		39709A279DD2469A8B6C6C92 /* NetworkDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1C46D4B43F4F0E8D857932 /* NetworkDetector.swift */; };
+		772D4459058D4D22AB96E291 /* MultiNicEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECFE94BBF63448493D1F112 /* MultiNicEngine.swift */; };
+		6945366DD05D42CC9E4BA63B /* DiskStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2675130B29D54EA7A4166C49 /* DiskStorage.swift */; };
+		BCD94CDBAA5C4AE8BF507BAC /* DownloadMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F746C21350974E84A5291141 /* DownloadMetrics.swift */; };
+		E94C70D2E091435BB2C773AE /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D99E135651347639141BED2 /* AppViewModel.swift */; };
+		C283931F25D74B5084DAFAA2 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5DB95EBE427482EBD220396 /* ContentView.swift */; };
+		4DB5422790164638848BE6A4 /* InterfaceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FDF8B660E9D4B7DA019F7F9 /* InterfaceCard.swift */; };
+		42040BA93511432A83576B3C /* ProgressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B7EE5DD027C40E0AFA884ED /* ProgressCard.swift */; };
+		C9E99B5A80D64404828E38D3 /* ChunkMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A60248D123847648FEEC0E2 /* ChunkMapView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		589E57B8639A47F5B9664E4A /* MultiNicDownloader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MultiNicDownloader.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		67987012174F4F5D9DB68169 /* MultiNicDownloaderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/App/MultiNicDownloaderApp.swift"; sourceTree = "<group>"; };
+		0592D751A35E4AF0A006A9BE /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Models/Models.swift"; sourceTree = "<group>"; };
+		6D1C46D4B43F4F0E8D857932 /* NetworkDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Networking/NetworkDetector.swift"; sourceTree = "<group>"; };
+		AECFE94BBF63448493D1F112 /* MultiNicEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Networking/MultiNicEngine.swift"; sourceTree = "<group>"; };
+		2675130B29D54EA7A4166C49 /* DiskStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Storage/DiskStorage.swift"; sourceTree = "<group>"; };
+		F746C21350974E84A5291141 /* DownloadMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Telemetry/DownloadMetrics.swift"; sourceTree = "<group>"; };
+		6D99E135651347639141BED2 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/ViewModels/AppViewModel.swift"; sourceTree = "<group>"; };
+		B5DB95EBE427482EBD220396 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Views/ContentView.swift"; sourceTree = "<group>"; };
+		9FDF8B660E9D4B7DA019F7F9 /* InterfaceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Views/Components/InterfaceCard.swift"; sourceTree = "<group>"; };
+		2B7EE5DD027C40E0AFA884ED /* ProgressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Views/Components/ProgressCard.swift"; sourceTree = "<group>"; };
+		1A60248D123847648FEEC0E2 /* ChunkMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sources/Views/Components/ChunkMapView.swift"; sourceTree = "<group>"; };
+		3ECF5DE9B1CE44D8878910F6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Resources/Info.plist"; sourceTree = "<group>"; };
+		CC36BC9F923846F4BFA2DC31 /* MultiNicDownloader.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Resources/MultiNicDownloader.entitlements"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8F8FE7CB05D043BDA8A581AD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6EB282791C4D4238846E3EDD = {
+			isa = PBXGroup;
+			children = (
+				67987012174F4F5D9DB68169 /* MultiNicDownloaderApp.swift */,
+				0592D751A35E4AF0A006A9BE /* Models.swift */,
+				6D1C46D4B43F4F0E8D857932 /* NetworkDetector.swift */,
+				AECFE94BBF63448493D1F112 /* MultiNicEngine.swift */,
+				2675130B29D54EA7A4166C49 /* DiskStorage.swift */,
+				F746C21350974E84A5291141 /* DownloadMetrics.swift */,
+				6D99E135651347639141BED2 /* AppViewModel.swift */,
+				B5DB95EBE427482EBD220396 /* ContentView.swift */,
+				9FDF8B660E9D4B7DA019F7F9 /* InterfaceCard.swift */,
+				2B7EE5DD027C40E0AFA884ED /* ProgressCard.swift */,
+				1A60248D123847648FEEC0E2 /* ChunkMapView.swift */,
+				3ECF5DE9B1CE44D8878910F6 /* Info.plist */,
+				CC36BC9F923846F4BFA2DC31 /* MultiNicDownloader.entitlements */,
+				C00875AC3CDF4A809ED732C7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C00875AC3CDF4A809ED732C7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				589E57B8639A47F5B9664E4A /* MultiNicDownloader.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4C6E85D61AE24C0D8CE2063B /* MultiNicDownloader */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23AD876454414B4693177097 /* Build configuration list for PBXNativeTarget "MultiNicDownloader" */;
+			buildPhases = (
+				0CDEBF38768A4076935297B4 /* Sources */,
+				8F8FE7CB05D043BDA8A581AD /* Frameworks */,
+				C7405F388557458F8DE14BE3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MultiNicDownloader;
+			productName = MultiNicDownloader;
+			productReference = 589E57B8639A47F5B9664E4A /* MultiNicDownloader.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CF3980EFCA304D748262838F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1520;
+			};
+			buildConfigurationList = 6E2E7DF65662418BBC70C89D /* Build configuration list for PBXProject "MultiNicDownloader" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 6EB282791C4D4238846E3EDD;
+			productRefGroup = C00875AC3CDF4A809ED732C7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4C6E85D61AE24C0D8CE2063B /* MultiNicDownloader */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C7405F388557458F8DE14BE3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0CDEBF38768A4076935297B4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC35F08CADC4413389DEC568 /* MultiNicDownloaderApp.swift in Sources */,
+				A08D381B4ACA4163A624F73A /* Models.swift in Sources */,
+				39709A279DD2469A8B6C6C92 /* NetworkDetector.swift in Sources */,
+				772D4459058D4D22AB96E291 /* MultiNicEngine.swift in Sources */,
+				6945366DD05D42CC9E4BA63B /* DiskStorage.swift in Sources */,
+				BCD94CDBAA5C4AE8BF507BAC /* DownloadMetrics.swift in Sources */,
+				E94C70D2E091435BB2C773AE /* AppViewModel.swift in Sources */,
+				C283931F25D74B5084DAFAA2 /* ContentView.swift in Sources */,
+				4DB5422790164638848BE6A4 /* InterfaceCard.swift in Sources */,
+				42040BA93511432A83576B3C /* ProgressCard.swift in Sources */,
+				C9E99B5A80D64404828E38D3 /* ChunkMapView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4514B5E44DAF45A6A8209B2B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		63867F8DD06C4E4394AAA0C6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_OPTIMIZATION_LEVEL = s;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3E48FA0940294D9497ADAFD9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Resources/MultiNicDownloader.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Resources/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.multinic.MultiNicDownloader;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		91C71D5CA62D4806BE130DD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "Resources/MultiNicDownloader.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Resources/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.multinic.MultiNicDownloader;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6E2E7DF65662418BBC70C89D /* Build configuration list for PBXProject "MultiNicDownloader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4514B5E44DAF45A6A8209B2B /* Debug */,
+				63867F8DD06C4E4394AAA0C6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		23AD876454414B4693177097 /* Build configuration list for PBXNativeTarget "MultiNicDownloader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E48FA0940294D9497ADAFD9 /* Debug */,
+				91C71D5CA62D4806BE130DD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = CF3980EFCA304D748262838F /* Project object */;
+}
