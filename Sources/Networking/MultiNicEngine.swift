@@ -180,6 +180,30 @@ public actor ChunkQueue {
 
 // MARK: - Remote File Inspector (HTTP HEAD & Range Prober)
 
+private final class SecureSessionDelegate: NSObject, URLSessionDelegate {
+    func urlSession(
+        _ session: URLSession,
+        didReceive challenge: URLAuthenticationChallenge,
+        completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
+    ) {
+        guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust,
+              let serverTrust = challenge.protectionSpace.serverTrust else {
+            completionHandler(.performDefaultHandling, nil)
+            return
+        }
+
+        let policy = SecPolicyCreateSSL(true, challenge.protectionSpace.host as CFString)
+        SecTrustSetPolicies(serverTrust, policy)
+
+        var error: CFError?
+        if SecTrustEvaluateWithError(serverTrust, &error) {
+            completionHandler(.useCredential, URLCredential(trust: serverTrust))
+        } else {
+            completionHandler(.cancelAuthenticationChallenge, nil)
+        }
+    }
+}
+
 public enum FileProbe {
     public static func probeRemoteFile(url: URL) async throws -> FileMetadata {
         // First try standard HTTP HEAD request
@@ -188,7 +212,9 @@ public enum FileProbe {
         request.timeoutInterval = 15
         request.setValue("MultiNicDownloader/1.0 (macOS)", forHTTPHeaderField: "User-Agent")
 
-        let session = URLSession(configuration: .ephemeral)
+        let delegate = SecureSessionDelegate()
+        let session = URLSession(configuration: .ephemeral, delegate: delegate, delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
 
         do {
             let (_, response) = try await session.data(for: request)
@@ -439,6 +465,18 @@ public final class ChunkWorker: @unchecked Sendable {
         let params: NWParameters
         if isHttps {
             let tlsOptions = NWProtocolTLS.Options()
+            sec_protocol_options_set_verify_block(tlsOptions.securityProtocolOptions, { sec_protocol_metadata, sec_trust, sec_protocol_verify_complete in
+                let trust = sec_trust_copy_ref(sec_trust).takeRetainedValue()
+                let policy = SecPolicyCreateSSL(true, host as CFString)
+                SecTrustSetPolicies(trust, policy)
+
+                var error: CFError?
+                if SecTrustEvaluateWithError(trust, &error) {
+                    sec_protocol_verify_complete(true)
+                } else {
+                    sec_protocol_verify_complete(false)
+                }
+            }, DispatchQueue.global(qos: .userInitiated))
             params = NWParameters(tls: tlsOptions, tcp: tcpOptions)
         } else {
             params = NWParameters(tls: nil, tcp: tcpOptions)
