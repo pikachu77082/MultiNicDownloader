@@ -130,6 +130,8 @@ public struct ContentView: View {
                             .foregroundColor(.secondary)
                     }
                     .buttonStyle(.plain)
+                    .help("Clear URL")
+                    .accessibilityLabel("Clear URL")
                 }
 
                 Button {
@@ -142,6 +144,7 @@ public struct ContentView: View {
                     .font(.system(size: 12, weight: .medium))
                 }
                 .buttonStyle(.bordered)
+                .help("Paste URL from clipboard")
                 .disabled(viewModel.downloadState.isDownloading)
             }
             .padding(12)
@@ -178,6 +181,7 @@ public struct ContentView: View {
                     .padding(.vertical, 6)
                 }
                 .buttonStyle(.bordered)
+                .accessibilityLabel("Destination folder")
                 .disabled(viewModel.downloadState.isDownloading)
 
                 Spacer()

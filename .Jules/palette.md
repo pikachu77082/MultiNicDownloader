@@ -1,0 +1,3 @@
+## 2024-05-18 - Hidden Labels in SwiftUI Still Need Context
+**Learning:** Even when using `.labelsHidden()` to visually hide a Toggle or Stepper's label in SwiftUI (often to align it alongside custom UI components like an icon badge), the string passed into the `Toggle("Title", ...)` initializer is still crucial. Screen readers like VoiceOver will read that initialization string. Leaving it blank like `Toggle("", ...)` creates an accessibility gap where users don't know what they're interacting with.
+**Action:** Always provide a descriptive string to interactive SwiftUI components, even if `.labelsHidden()` is applied.
