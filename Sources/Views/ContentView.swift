@@ -130,6 +130,8 @@ public struct ContentView: View {
                             .foregroundColor(.secondary)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("Clear URL")
+                    .help("Clear URL")
                 }
 
                 Button {

@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility Labels on Hidden Controls
+**Learning:** In SwiftUI, initializing controls like `Toggle` and `Stepper` with an empty string `""` before using `.labelsHidden()` results in a poor VoiceOver experience. Providing a descriptive string in the initialization ensures screen readers announce the control's purpose correctly, even if the text is visually hidden.
+**Action:** Always provide descriptive strings when initializing SwiftUI controls, and explicitly add `.accessibilityLabel()` to any icon-only interactive elements (like custom buttons) to ensure proper accessibility.
