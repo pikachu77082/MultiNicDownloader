@@ -1,0 +1,3 @@
+## 2024-03-24 - Descriptive Labels for Hidden SwiftUI Controls
+**Learning:** In SwiftUI, even if a control is visually hidden using `.labelsHidden()`, you should initialize it with a descriptive string instead of `""` so that VoiceOver can still properly announce the control's purpose and functionality. Additionally, icon-only buttons need an `.accessibilityLabel()` attached to them or their child images to provide text descriptions for screen readers.
+**Action:** Next time I build or refactor a SwiftUI interface with `.labelsHidden()` toggles, steppers, or text fields, I will explicitly pass a descriptive label to their initializer. I will also ensure any icon-only button uses `.accessibilityLabel()` if a textual label isn't present.
