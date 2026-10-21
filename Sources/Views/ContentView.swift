@@ -128,6 +128,7 @@ public struct ContentView: View {
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundColor(.secondary)
+                            .accessibilityLabel("Clear URL")
                     }
                     .buttonStyle(.plain)
                 }
