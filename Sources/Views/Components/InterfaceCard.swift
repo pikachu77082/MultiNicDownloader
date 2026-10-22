@@ -32,7 +32,7 @@ public struct InterfaceCard: View {
     public var body: some View {
         HStack(spacing: 14) {
             // Checkbox Toggle
-            Toggle("", isOn: Binding(
+            Toggle("Enable \(interface.displayName)", isOn: Binding(
                 get: { interface.isSelected },
                 set: { _ in onToggle() }
             ))
@@ -89,7 +89,7 @@ public struct InterfaceCard: View {
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(.secondary)
 
-                Stepper("", value: Binding(
+                Stepper("Worker count for \(interface.displayName)", value: Binding(
                     get: { interface.workerCount },
                     set: { onWorkerCountChange($0) }
                 ), in: 1...8)
