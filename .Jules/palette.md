@@ -1,0 +1,3 @@
+## 2024-10-22 - SwiftUI Visually Hidden Controls
+**Learning:** Even when SwiftUI controls (like `Toggle` or `Stepper`) use `.labelsHidden()` to hide their labels visually, they still need to be initialized with descriptive strings (e.g. `Toggle("Enable \(name)", isOn: ...)`) instead of empty strings. Otherwise, VoiceOver will not announce anything when the control receives focus. Also, icon-only buttons need `.accessibilityLabel()` and `.help()` for context.
+**Action:** Always provide descriptive strings to SwiftUI controls even if `.labelsHidden()` is used, and always add `.accessibilityLabel()` and `.help()` to icon-only buttons.
