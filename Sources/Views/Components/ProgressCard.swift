@@ -84,6 +84,9 @@ public struct ProgressCard: View {
                             .frame(width: max(0, min(geo.size.width, geo.size.width * CGFloat(metrics.progressPercentage))), height: 10)
                             .animation(.linear(duration: 0.3), value: metrics.progressPercentage)
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Download Progress")
+                    .accessibilityValue(metrics.formattedProgress)
                 }
                 .frame(height: 10)
 

@@ -1,3 +1,6 @@
 ## 2023-10-27 - SwiftUI Accessibility Enhancements
 **Learning:** SwiftUI requires explicitly setting `.accessibilityLabel()` and `.help()` on icon-only buttons for VoiceOver and tooltips, and controls like `Toggle` and `Stepper` need descriptive label strings during initialization even if `.labelsHidden()` is applied, otherwise they lack context in screen readers.
 **Action:** Always provide initial descriptive strings to input controls and use `.accessibilityLabel()`/`.help()` for icon-only buttons in SwiftUI components.
+## 2024-05-18 - SwiftUI Custom Progress Bar Accessibility
+**Learning:** Custom UI controls built with standard layout primitives like `GeometryReader` and `ZStack` (e.g. for custom progress bars) are invisible to screen readers by default. They require manual accessibility attributes (`.accessibilityElement(children: .ignore)`, `.accessibilityLabel()`, and `.accessibilityValue()`) to provide context and state to VoiceOver.
+**Action:** Whenever building custom interactive or informative views (like a progress bar or slider) out of basic SwiftUI shapes, always explicitly apply accessibility modifiers to ensure it functions as a single readable element for VoiceOver users.
