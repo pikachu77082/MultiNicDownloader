@@ -200,6 +200,7 @@ public struct ContentView: View {
                     .buttonStyle(.borderedProminent)
                     .tint(.blue)
                     .disabled(viewModel.urlInput.isEmpty || viewModel.selectedInterfaces.isEmpty)
+                    .help((viewModel.urlInput.isEmpty || viewModel.selectedInterfaces.isEmpty) ? "Please enter a URL and select at least one interface to start" : "Start Multi-NIC Download")
                 }
 
                 if viewModel.downloadState.canPause {
