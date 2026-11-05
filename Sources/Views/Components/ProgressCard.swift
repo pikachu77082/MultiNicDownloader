@@ -86,6 +86,9 @@ public struct ProgressCard: View {
                     }
                 }
                 .frame(height: 10)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Download progress")
+                .accessibilityValue(metrics.formattedProgress)
 
                 // Stats Row: Downloaded / Total & ETA
                 HStack {
