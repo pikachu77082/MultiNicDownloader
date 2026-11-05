@@ -72,6 +72,9 @@ public struct ChunkMapView: View {
             .fill(chunkColor(chunk))
             .frame(height: 14)
             .help(chunkTooltip(chunk))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Chunk \(chunk.id + 1)")
+            .accessibilityValue(chunkAccessibleStatus(chunk))
     }
 
     private func chunkColor(_ chunk: DownloadChunk) -> Color {
@@ -100,6 +103,20 @@ public struct ChunkMapView: View {
             return "Chunk #\(chunk.id + 1): Error (\(err)), Retry #\(retries)"
         case .pending:
             return "Chunk #\(chunk.id + 1) (\(size)): Pending\n\(range)"
+        }
+    }
+
+    private func chunkAccessibleStatus(_ chunk: DownloadChunk) -> String {
+        switch chunk.status {
+        case .completed:
+            return "Completed"
+        case .downloading(_, let iface, let progress):
+            let pct = String(format: "%.0f%%", progress * 100)
+            return "Downloading \(pct) via \(iface)"
+        case .failed(_, let retries):
+            return "Failed, retry \(retries)"
+        case .pending:
+            return "Pending"
         }
     }
 
